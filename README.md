@@ -1,24 +1,24 @@
 # Health Care Operations Analytics
 
-[![Project type](https://img.shields.io/badge/project-healthcare%20analytics-2563EB?style=for-the-badge)](https://github.com/MuminOyewole/health-care-operations-analytics)
-[![Workflow](https://img.shields.io/badge/workflow-MySQL%20%E2%86%92%20ODBC%20%E2%86%92%20Excel-0F766E?style=for-the-badge)](https://github.com/MuminOyewole/health-care-operations-analytics)
-[![Methods](https://img.shields.io/badge/methods-SQL%20%7C%20Power%20Query%20%7C%20Power%20Pivot-EA580C?style=for-the-badge)](https://github.com/MuminOyewole/health-care-operations-analytics)
-[![Source](https://img.shields.io/badge/source-Medium%20article-7C3AED?style=for-the-badge)](https://medium.com/@mutalibmumin870/from-mysql-to-excel-exploring-healthcare-data-through-sql-power-query-and-power-pivot-2220922f50f9)
+![Portfolio project](https://img.shields.io/badge/Portfolio-Healthcare%20Analytics-167C80?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-Database%20%26%20SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Microsoft Excel](https://img.shields.io/badge/Microsoft%20Excel-Reporting-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)
+![Power Query](https://img.shields.io/badge/Power%20Query-Data%20Cleaning-742774?style=for-the-badge)
+![Power Pivot](https://img.shields.io/badge/Power%20Pivot-%26%20DAX-5B2C83?style=for-the-badge)
 
-A portfolio repository documenting a healthcare operations analytics project that moves patient visit records from MySQL into Excel. The project uses SQL for data-quality checks and business questions, ODBC for database connectivity, Power Query for further cleaning, Power Pivot and DAX for measures, and PivotTables and an Excel dashboard for reporting.
+A portfolio project that follows patient visit records from MySQL through SQL validation, ODBC connectivity, Power Query cleaning, Power Pivot measures, PivotTables, and an Excel dashboard.
 
-**Original article:** [Read the full Medium write-up](https://medium.com/@mutalibmumin870/from-mysql-to-excel-exploring-healthcare-data-through-sql-power-query-and-power-pivot-2220922f50f9)
+The README places each original project screenshot beside the stage it documents. The images are sourced from the companion [Medium article](https://medium.com/@mutalibmumin870/from-mysql-to-excel-exploring-healthcare-data-through-sql-power-query-and-power-pivot-2220922f50f9), so the visual evidence appears with the related process instead of as a separate screenshot gallery.
 
-## Table of contents
+## Contents
 
 - [Project overview](#project-overview)
 - [Objectives](#objectives)
 - [Dataset](#dataset)
-- [Original project screenshots](#original-project-screenshots)
-- [SQL checks for duplicates and NULLs](#sql-checks-for-duplicates-and-nulls)
-- [Data cleaning](#data-cleaning)
-- [Analysis](#analysis)
-- [PivotTables](#pivottables)
+- [Data quality checks](#data-quality-checks)
+- [SQL analysis](#sql-analysis)
+- [Excel data preparation](#excel-data-preparation)
+- [PivotTables and measures](#pivottables-and-measures)
 - [Dashboard](#dashboard)
 - [Key insights](#key-insights)
 - [Recommendations](#recommendations)
@@ -27,169 +27,223 @@ A portfolio repository documenting a healthcare operations analytics project tha
 - [Conclusion](#conclusion)
 - [Source](#source)
 
+![01 — Project overview](https://img.shields.io/badge/01-Project%20overview-167C80?style=flat-square)
 ## Project overview
 
-The project is centred on a healthcare operations dataset containing 500 patient visit records. The data was stored in a MySQL database named `Healthcare Operations` and held in a table named `patient_visits`.
+The project analyses a healthcare operations dataset containing patient visit records. The documented workflow begins with a MySQL database named `Healthcare Operations` and a `patient_visits` table. It ends with an Excel reporting model containing Power Query-prepared data, Power Pivot and DAX measures, PivotTables, and an interactive dashboard.
 
-The documented workflow covers database creation, SQL cleaning, SQL exploration, an ODBC connection to Excel, Power Query cleaning, DAX measures in Power Pivot, PivotTables, and an interactive dashboard.
+The analysis focuses on operational questions about visit volume, patient IDs, diagnosis, insurance providers, dates, and medication frequency. The reported figures describe this dataset. They are not estimates of disease prevalence in the wider population.
 
+**Project documentation:** [From MySQL to Excel: Exploring Healthcare Data Through SQL, Power Query and Power Pivot](https://medium.com/@mutalibmumin870/from-mysql-to-excel-exploring-healthcare-data-through-sql-power-query-and-power-pivot-2220922f50f9)
+
+### Project files
+
+| File | Description |
+| --- | --- |
+| [`Healthcare_Operations_Analytics.xlsx`](Healthcare_Operations_Analytics.xlsx) | Portfolio workbook containing the documented process, summaries, and reporting structure. |
+| [`sql/data_quality_checks.sql`](sql/data_quality_checks.sql) | Reusable SQL patterns for duplicate and `NULL` checks. |
+| [`sql/README.md`](sql/README.md) | Notes on the SQL patterns and source limitations. |
+| [`Images/`](Images/) | Original screenshots placed beside their related workflow stages below. |
+
+![02 — Objectives](https://img.shields.io/badge/02-Objectives-167C80?style=flat-square)
 ## Objectives
-
-The documented objectives were to:
 
 - Connect MySQL healthcare data to Excel.
 - Check and clean the `patient_visits` table.
-- Answer business questions with SQL.
+- Answer operational questions with SQL.
 - Standardise imported data in Power Query.
 - Create reusable calculations with Power Pivot and DAX.
-- Explore patient visits, diagnoses, insurance providers, dates and medication with PivotTables.
+- Explore visits, diagnoses, insurance providers, dates, and medication with PivotTables.
 - Present the analysis through an Excel dashboard.
 
+![03 — Dataset](https://img.shields.io/badge/03-Dataset-167C80?style=flat-square)
 ## Dataset
 
-The dataset contains 500 patient visit records. The article names these fields:
+The dataset contains **500 patient visit records**. The article names these fields:
 
-- Patient ID
-- Visit ID
-- Visit date
-- Diagnosis
-- Medication
-- Insurance provider
-- Visit reason
+| Field | Role in the analysis |
+| --- | --- |
+| Patient ID | Identifier for the patient record. |
+| Visit ID | Identifier for the visit. |
+| Visit date | Date and time of the patient visit. |
+| Diagnosis | Diagnosis recorded for the visit. |
+| Medication | Medication recorded for the visit. |
+| Insurance provider | Provider associated with the visit. |
+| Visit reason | Reason recorded for the visit. |
 
-The records cover January 1, 2022, to December 29, 2023. The source article does not publish a downloadable raw data file or the original Excel workbook. The included [`Healthcare_Operations_Analytics.xlsx`](./Healthcare_Operations_Analytics.xlsx) is a portfolio workbook that records the documented process and results without inventing source records.
+The records cover **January 1, 2022, to December 29, 2023**. The source article does not publish a downloadable raw data file or the original Excel workbook. The included workbook documents the process and reported results without creating source records.
 
-## Original project screenshots
+![04 — Data quality checks](https://img.shields.io/badge/04-Data%20quality%20checks-167C80?style=flat-square)
+## Data quality checks
 
-The following images are the original figures embedded in the source article. No replacement or generated illustrations are included.
+The first stage checks the `patient_visits` table before analysis. The workflow looks for duplicate IDs and missing values that could affect visit counts and category summaries.
 
-### Figures 1–2 — SQL data-quality checks
+### Duplicate-record check
 
-![Figure 1 — Checking for duplicates](Images/figure-01-duplicate-check.png)
+The SQL query groups records by `id` and returns only groups with more than one occurrence. The result grid is empty, and the article reports that no duplicate records were identified.
 
-![Figure 2 — NULL values updated](Images/figure-02-null-values-updated.png)
+![MySQL duplicate-record check for patient visits](Images/figure-01-duplicate-check.png)
 
-### Figures 3–8 — SQL analysis questions
+*Figure 1 — The duplicate check returns no repeated IDs in the visible result grid.*
 
-![Figure 3 — Distinct number of patients](Images/figure-03-distinct-patients.png)
+### Replacing missing visit reasons
 
-![Figure 4 — Earliest and latest visit date](Images/figure-04-date-range.png)
+The second check identifies missing values in `visit_reason`. The documented cleaning action replaces `NULL` values with `Unknown` using an `UPDATE` and `SET` statement.
 
-![Figure 5 — Frequently occurring diagnosis](Images/figure-05-diagnosis-frequency.png)
+![MySQL update replacing NULL visit reasons with Unknown](Images/figure-02-null-values-updated.png)
 
-![Figure 6 — Most-used insurance providers](Images/figure-06-insurance-providers.png)
+*Figure 2 — Missing visit reasons are standardised before the data is used in Excel.*
 
-![Figure 7 — Visit distribution by year and month](Images/figure-07-monthly-yearly-visits.png)
+Reusable query patterns are included in [`sql/data_quality_checks.sql`](sql/data_quality_checks.sql). The patterns use an explicit placeholder for the duplicate-column list because the source article does not publish the complete original query text.
 
-![Figure 8 — Annual comparison between 2022 and 2023](Images/figure-08-annual-comparison.png)
+![05 — SQL analysis](https://img.shields.io/badge/05-SQL%20analysis-167C80?style=flat-square)
+## SQL analysis
 
-### Figures 9–10 — Power Query cleaning
+After the quality checks, the SQL exploration answers six operational questions about the patient visit data.
 
-![Figure 9 — Further cleaning and standardisation in Power Query](Images/figure-09-power-query-cleaning.png)
+### How many patients are in the dataset?
 
-![Figure 10 — Overview of the further-cleaned data](Images/figure-10-cleaned-data-overview.png)
+The query counts records in `patient_visits`. The visible result is **500 total patients**.
 
-### Figure 11 — PivotTables
+![SQL result showing 500 total patients](Images/figure-03-distinct-patients.png)
 
-![Figure 11 — PivotTables](Images/figure-11-pivottables.png)
+*Figure 3 — The patient-count query returns 500 records.*
 
-### Figure 12 — Dashboard
+### What are the earliest and latest visit dates?
 
-![Figure 12 — Dashboard](Images/figure-12-dashboard.png)
+The query uses `MIN(visit_date)` and `MAX(visit_date)` to establish the time coverage. The visible result runs from **2022-01-01** to **2023-12-29**.
 
-All images above are sourced from the [original Medium article](https://medium.com/@mutalibmumin870/from-mysql-to-excel-exploring-healthcare-data-through-sql-power-query-and-power-pivot-2220922f50f9).
+![SQL result showing the earliest and latest visit dates](Images/figure-04-date-range.png)
 
-## SQL checks for duplicates and NULLs
+*Figure 4 — The date-range query establishes the reporting period.*
 
-The first data-quality check examined `patient_visits` for duplicate records. The article reports that no duplicate records were identified.
+### Which diagnosis appears most frequently?
 
-The second check examined columns for missing or `NULL` values. Missing information was found in `visit_reason`. The documented cleaning action replaced those values with `Unknown` using SQL `UPDATE` and `SET` statements.
+The diagnosis query groups records by diagnosis, counts each category, and sorts the result in descending order. Flu is most frequent with **176 cases**, followed by Hypertension with **114**, Diabetes with **101**, Infection with **60**, and Allergy with **49**.
 
-Reusable query patterns are included in [`sql/data_quality_checks.sql`](./sql/data_quality_checks.sql). The article documents the table and outcomes but does not publish the exact original query text, so the duplicate-column list is kept as an explicit placeholder.
+![SQL result showing diagnosis frequencies](Images/figure-05-diagnosis-frequency.png)
 
-## Data cleaning
+*Figure 5 — Diagnosis counts are ranked from the most frequent category to the least frequent.*
 
-The documented cleaning process took place in both MySQL and Excel:
+### Which insurance provider is used most frequently?
 
-1. Create the `Healthcare Operations` database.
-2. Import the dataset into the `patient_visits` table.
-3. Check for duplicate records.
-4. Check for missing values.
-5. Replace missing `visit_reason` values with `Unknown`.
-6. Connect MySQL to Excel with ODBC.
-7. Import `patient_visits` into Excel.
-8. Format the ID column as text in Power Query.
-9. Use **Close & Load** to load the prepared data into Excel.
+The insurance query groups visits by `insurance_provider` and sorts by the number of records. Aetna has the highest representation with **151 records**. Medicare has the lowest with **46**.
 
-Formatting the ID as text preserves it as an identifier rather than treating it as a number for mathematical calculations.
+![SQL result showing insurance-provider frequencies](Images/figure-06-insurance-providers.png)
 
-## Analysis
+*Figure 6 — The provider-frequency query compares the five insurance categories.*
 
-After cleaning, the project used SQL to answer six business questions:
+### How are visits distributed by year and month?
 
-1. How many patients are in the dataset?
-2. What are the earliest and latest visit dates?
-3. Which diagnosis appears most frequently?
-4. Which insurance provider is used most frequently?
-5. How are patient visits distributed by year and month?
-6. How do the 2022 and 2023 patterns compare?
+The monthly query extracts the year and month from `visit_date`, groups the records, and orders the results chronologically. This creates the monthly and yearly view used for visit-pattern analysis.
 
-The SQL exploration reported 500 patient visits and 500 distinct patient IDs. The article also documented diagnosis, insurance, monthly, annual and medication frequencies in its findings section.
+![SQL query for monthly and yearly visit distribution](Images/figure-07-monthly-yearly-visits.png)
 
-## PivotTables
+*Figure 7 — Year and month fields are used to build the time-based visit summary.*
 
-Power Pivot and DAX were used to create reusable measures. The article describes measures as calculations that summarise data in the context in which they are analysed. Examples named in the article include total visits and distinct patients.
+### How do 2022 and 2023 compare?
 
-PivotTables were then used to explore:
+The annual comparison filters the data to 2022 and 2023 and groups visits by year and month. The article reports **255 visits in 2022**, or **51%**, and **245 visits in 2023**, or **49%**.
+
+![SQL query comparing 2022 and 2023 visits](Images/figure-08-annual-comparison.png)
+
+*Figure 8 — The comparison query supports the year-over-year visit summary.*
+
+![06 — Excel data preparation](https://img.shields.io/badge/06-Excel%20data%20preparation-167C80?style=flat-square)
+## Excel data preparation
+
+The cleaned MySQL table is connected to Excel through ODBC. Power Query is then used to inspect the imported fields, check column quality, and standardise the data before loading it into the workbook.
+
+### Power Query quality profile
+
+The Power Query view shows the imported patient visit fields with valid, error, and empty-value indicators. The `id` column is formatted as text so it remains an identifier rather than a number used for mathematical calculations.
+
+![Power Query profile of cleaned patient visit data](Images/figure-09-power-query-cleaning.png)
+
+*Figure 9 — Power Query confirms the prepared columns and applies the documented type-cleaning step.*
+
+### Cleaned data loaded into Excel
+
+After the Power Query steps are applied, the prepared table is loaded into Excel. The visible table includes patient IDs, visit dates, diagnoses, medications, and insurance providers.
+
+![Cleaned patient visit data loaded into Excel](Images/figure-10-cleaned-data-overview.png)
+
+*Figure 10 — The cleaned patient visit table is ready for measures and PivotTables.*
+
+![07 — PivotTables and measures](https://img.shields.io/badge/07-PivotTables%20%26%20measures-167C80?style=flat-square)
+## PivotTables and measures
+
+Power Pivot and DAX are used to create reusable measures. The documented examples include total visits and distinct patients. PivotTables then organise the prepared data into operational summaries.
+
+The analysis sheet includes views for:
 
 - Total patient visits.
-- Number of distinct patients.
+- Distinct patient count.
 - Diagnosis distribution.
 - Insurance-provider frequency.
 - Monthly visit distribution.
-- Yearly visit comparison.
+- Annual visit comparison.
 - Medication frequency.
 
+![PivotTables showing healthcare operations KPIs and category summaries](Images/figure-11-pivottables.png)
+
+*Figure 11 — PivotTables combine headline KPIs with monthly, diagnosis, and medication summaries.*
+
+![08 — Dashboard](https://img.shields.io/badge/08-Dashboard-167C80?style=flat-square)
 ## Dashboard
 
-The original article includes a dashboard screenshot showing the final reporting view. It is preserved as Figure 12 in the `Images/` folder and included in the screenshot gallery above.
+The final dashboard brings the operational summaries into one reporting view. It contains KPI cards for total visits, total patients, most common diagnosis, and top insurance provider. It also includes a monthly visit trend, a 2022-versus-2023 comparison, diagnosis distribution, insurance-provider frequency, and medication frequency.
 
+The visible dashboard reports:
+
+- **Total visits:** 500.
+- **Total patients:** 500.
+- **Most common diagnosis:** Flu, with 176 records.
+- **Top insurance provider:** Aetna, with 151 records.
+- **Most frequent medication:** Ibuprofen, with 145 records.
+
+Filters for diagnosis and visit date month allow the reporting view to be explored by category and time period.
+
+![Healthcare operations analytics Excel dashboard](Images/figure-12-dashboard.png)
+
+*Figure 12 — The dashboard presents the cleaned data and PivotTable outputs as an operational reporting view.*
+
+![09 — Key insights](https://img.shields.io/badge/09-Key%20insights-167C80?style=flat-square)
 ## Key insights
 
-The following findings are reported in the source article for this dataset:
+- **Overall operations:** The dataset contains 500 patient visits and 500 distinct patient IDs.
+- **Date coverage:** Visits run from January 1, 2022, to December 29, 2023.
+- **Diagnosis frequency:** Flu is most frequent with 176 cases. Allergy is lowest with 49 cases.
+- **Insurance distribution:** Aetna has the highest representation with 151 records. Medicare has the lowest with 46 records.
+- **Monthly activity:** May has the highest activity with 48 visits. January has the lowest with 31 visits.
+- **Annual activity:** 2022 records 255 visits, or 51%. 2023 records 245 visits, or 49%.
+- **Medication frequency:** Ibuprofen is most frequent with 145 records. Antihistamine is lowest with 55 records.
 
-- **Overall operations:** 500 patient visits and 500 distinct patient IDs.
-- **Date coverage:** January 1, 2022, to December 29, 2023.
-- **Diagnosis:** Flu was most frequent with 176 cases. Allergy was lowest with 49 cases.
-- **Insurance:** Aetna had the highest representation with 151 records. Medicare had the lowest with 46 records.
-- **Monthly visits:** May had the highest activity with 48 visits. January had the lowest with 31 visits.
-- **Annual visits:** 2022 recorded 255 visits, or 51%. 2023 recorded 245 visits, or 49%.
-- **Medication:** Ibuprofen was most frequent with 145 records. Antihistamine was lowest with 55 records.
+These figures describe this dataset. Medication frequency alone does not establish prescribing appropriateness, treatment effectiveness, or a relationship between a medication and a diagnosis.
 
-The article states that these figures describe this dataset and should not be interpreted as evidence of disease prevalence in the wider population. Medication frequency alone does not establish prescribing appropriateness, treatment effectiveness, or a relationship between a medication and a diagnosis.
-
+![10 — Recommendations](https://img.shields.io/badge/10-Recommendations-167C80?style=flat-square)
 ## Recommendations
 
-The source article recommends that healthcare administrators:
+1. **Investigate the high frequency of Flu diagnoses.** Review whether the pattern reflects seasonal demand, service mix, or another operational factor.
+2. **Plan around monthly visit patterns.** Use the monthly summaries to support staffing and capacity planning.
+3. **Monitor insurance-provider distribution.** Track provider volume when reviewing administrative workload and service demand.
+4. **Continue monitoring yearly performance.** Compare 2022 and 2023 as new records become available.
+5. **Improve data quality and documentation.** Keep missing-value treatment and identifier formatting traceable.
+6. **Extend the analysis.** Explore diagnosis–medication relationships, monthly diagnosis trends, insurance patterns across years, and repeat patient visits where the data permits.
 
-1. Investigate the high frequency of Flu diagnoses.
-2. Improve planning around monthly visit patterns.
-3. Monitor insurance-provider distribution.
-4. Continue monitoring yearly performance.
-5. Improve data quality and documentation.
-6. Expand future analysis into diagnosis–medication relationships, monthly diagnosis trends, insurance patterns across years, and repeat patient visits where the data permits.
-
+![11 — Tools used](https://img.shields.io/badge/11-Tools%20used-167C80?style=flat-square)
 ## Tools used
 
-- **MySQL:** Database creation, data storage and SQL checks.
-- **SQL:** Duplicate checks, missing-value handling and business-question analysis.
+- **MySQL:** Database creation, storage, and SQL quality checks.
+- **SQL:** Duplicate checks, missing-value handling, and business-question analysis.
 - **ODBC Connector:** Connection between MySQL and Excel.
-- **Microsoft Excel:** Data preparation, analysis and reporting.
+- **Microsoft Excel:** Data preparation, analysis, and reporting.
 - **Power Query:** Further cleaning and ID standardisation.
 - **Power Pivot:** Data modelling and measures.
 - **DAX:** Reusable calculations in Power Pivot.
-- **PivotTables:** Summaries across visits, patients, diagnoses, providers, dates and medication.
+- **PivotTables:** Summaries across visits, patients, diagnoses, providers, dates, and medication.
 
+![12 — Repository structure](https://img.shields.io/badge/12-Repository%20structure-167C80?style=flat-square)
 ## Repository structure
 
 ```text
@@ -214,15 +268,17 @@ The source article recommends that healthcare administrators:
 └── README.md
 ```
 
+![13 — Conclusion](https://img.shields.io/badge/13-Conclusion-167C80?style=flat-square)
 ## Conclusion
 
-The healthcare operations project demonstrates how SQL and Excel can work together in one analytical workflow. The process moved from MySQL database creation and data-quality checks to ODBC connectivity, Power Query cleaning, Power Pivot and DAX measures, PivotTables, and dashboard reporting.
+The healthcare operations project demonstrates how SQL and Excel can work together in one analytical workflow. The process moves from MySQL data-quality checks to ODBC connectivity, Power Query cleaning, Power Pivot and DAX measures, PivotTables, and dashboard reporting.
 
-The article’s main lesson is that analytics depends on asking clear business questions, preparing data carefully, interpreting patterns, and communicating results through a format that supports better decisions.
+The project’s main lesson is that useful operational reporting depends on clear questions, traceable preparation, appropriate summaries, and a final presentation that makes the results easy to interpret.
 
+![14 — Source](https://img.shields.io/badge/14-Source-167C80?style=flat-square)
 ## Source
 
-All project information and all screenshots in `Images/` come from the original article:
+All project information and screenshots are from the original article:
 
 - [From MySQL to Excel: Exploring Healthcare Data Through SQL, Power Query and Power Pivot — Medium](https://medium.com/@mutalibmumin870/from-mysql-to-excel-exploring-healthcare-data-through-sql-power-query-and-power-pivot-2220922f50f9)
 
